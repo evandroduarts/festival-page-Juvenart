@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Juvenart - Festival de Danças Gaúchas</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+:root {
+    --primary: #FF3D00;
+    --secondary: #512DA8;
+    --accent: #00C853;
+    --dark: #121212;
+    --light: #1E1E1E;
+    --transition: all 0.3s ease;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+html{scroll-behavior:smooth;}
+body{background-color:var(--light);color:white;line-height:1.6;transition:background 0.3s;}
+a{transition:var(--transition);}
+
+/* Cabeçalho */
+header{
+    background: var(--secondary);
+    position:fixed;
+    top:0;width:100%;z-index:1000;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:10px 20px;box-shadow:0 2px 10px rgba(0,0,0,0.5);
+}
+header img{height:50px;border-radius:8px;transition:transform 0.3s;}
+header img:hover{transform:scale(1.1);}
+nav ul{list-style:none;display:flex;gap:15px;}
+nav ul li a{color:white;text-decoration:none;font-weight:500;padding:5px 10px;border-radius:5px;}
+nav ul li a:hover{color:var(--accent);background:rgba(255,255,255,0.1);}
+
+/* Carrinho */
+#cart-icon{position:relative;cursor:pointer;}
+#cart-icon i{font-size:24px;transition:transform 0.3s;}
+#cart-icon:hover i{transform:scale(1.2);}
+#cart-count{
+    position:absolute;top:-8px;right:-8px;background:var(--primary);width:18px;height:18px;border-radius:50%;text-align:center;font-size:12px;line-height:18px;color:white;
+}
+#cart-modal{
+    display:none;
+    position:fixed;top:60px;right:20px;width:300px;background:var(--dark);border:1px solid var(--accent);border-radius:10px;padding:15px;z-index:2000;
+}
+#cart-modal h3{margin-bottom:10px;text-align:center;}
+.cart-item{display:flex;justify-content:space-between;margin-bottom:10px;}
+.cart-item span{display:block;}
+.payment-options{margin-top:10px;}
+.payment-option{margin-bottom:10px;}
+.payment-section{display:none;margin-top:10px;padding:10px;background:var(--light);border-radius:8px;color:black;text-align:center;}
+
+/* Hero */
+.hero{
+    height:70vh;
+    background: linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.6)), url('https://i.ytimg.com/vi/WkF8zENe9D8/maxresdefault.jpg') center/cover no-repeat;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+    padding-top:60px;
+}
+.hero h1{font-size:3rem;margin-bottom:10px;animation:fadeIn 1s ease forwards;}
+.hero p{font-size:1.2rem;margin-bottom:15px;animation:fadeIn 1.5s ease forwards;}
+.btn{
+    background:var(--accent);padding:12px 25px;border-radius:50px;color:white;text-decoration:none;font-weight:600;transition:all 0.3s;
+    box-shadow:0 4px 6px rgba(0,0,0,0.3);
+}
+.btn:hover{background:var(--primary);transform:translateY(-5px) scale(1.05);}
+
+/* Seções */
+section{padding:80px 20px;scroll-margin-top:70px;}
+.section-title{text-align:center;margin-bottom:50px;opacity:0;animation:fadeUp 0.8s forwards;}
+.section-title h2{font-size:2rem;color:var(--accent);position:relative;}
+.section-title h2::after{
+    content:"";width:60px;height:3px;background:var(--primary);display:block;margin:10px auto 0;border-radius:3px;
+}
+
+/* Grupos */
+.group-grid{display:flex;flex-wrap:wrap;gap:15px;justify-content:center;}
+.group-card{width:120px;height:120px;overflow:hidden;border-radius:10px;position:relative;cursor:pointer;transition:transform 0.3s, box-shadow 0.3s;}
+.group-card img{width:100%;height:100%;object-fit:cover;transition:transform 0.3s;}
+.group-card:hover img{transform:scale(1.1);}
+.group-card:hover{transform:translateY(-5px);box-shadow:0 8px 15px rgba(0,0,0,0.5);}
+.overlay{position:absolute;bottom:0;left:0;right:0;background:rgba(0,0,0,0.6);color:white;text-align:center;padding:5px;border-radius:0 0 10px 10px;opacity:0;transition:opacity 0.3s;}
+.group-card:hover .overlay{opacity:1;}
+
+/* Invernadas */
+.invernadas{display:flex;flex-wrap:wrap;gap:15px;justify-content:center;}
+.invernada-card{width:200px;height:200px;overflow:hidden;border-radius:10px;transition:transform 0.3s, box-shadow 0.3s;}
+.invernada-card img{width:100%;height:100%;object-fit:cover;object-position:center 40%;transition:transform 0.3s;}
+.invernada-card:hover img{transform:scale(1.1);}
+.invernada-card:hover{transform:translateY(-5px);box-shadow:0 8px 15px rgba(0,0,0,0.5);}
+
+/* Tickets */
+.ticket-card{background:var(--dark);padding:20px;border-radius:10px;width:250px;text-align:center;margin-bottom:10px;transition:transform 0.3s, box-shadow 0.3s;}
+.ticket-card:hover{transform:translateY(-5px);box-shadow:0 8px 15px rgba(0,0,0,0.5);}
+
+/* Galeria */
+.gallery{display:flex;flex-wrap:wrap;gap:15px;justify-content:center;}
+.gallery img{width:200px;height:150px;object-fit:cover;border-radius:8px;cursor:pointer;transition:transform 0.3s, box-shadow 0.3s;}
+.gallery img:hover{transform:scale(1.05);box-shadow:0 6px 12px rgba(0,0,0,0.5);}
+
+/* Depoimentos */
+.depoimentos p{margin-bottom:15px;font-style:italic;transition:transform 0.3s;}
+.depoimentos p:hover{transform:translateX(10px);}
+
+/* Footer */
+footer{background:var(--dark);padding:40px 20px;text-align:center;color:white;}
+footer a{color:white;text-decoration:none;}
+footer a:hover{color:var(--accent);}
+
+/* Animações */
+@keyframes fadeIn{from{opacity:0;transform:translateY(-20px);}to{opacity:1;transform:translateY(0);}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px);}to{opacity:1;transform:translateY(0);}}
+
+/* Responsivo */
+@media(max-width:768px){
+    .hero h1{font-size:2rem;}
+    .hero p{font-size:1rem;}
+    .group-card{width:90px;height:90px;}
+    .invernada-card{width:150px;height:150px;}
+    #cart-modal{width:90%;right:5%;top:60px;}
+    .gallery img{width:150px;height:100px;}
+}
+</style>
+</head>
+<body>
+
+<header>
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQZSORMLpjmNym7IkxYrkB3lR1hr4lyXu1-tA&s" alt="Juvenart Logo">
+    <nav>
+        <ul>
+            <li><a href="#grupos">Grupos</a></li>
+            <li><a href="#invernadas">Invernadas</a></li>
+            <li><a href="#location">Localização</a></li>
+            <li><a href="#tickets">Ingressos</a></li>
+            <li><a href="#sobre">Sobre</a></li>
+            <li><a href="#galeria">Galeria</a></li>
+            <li><a href="#depoimentos">Depoimentos</a></li>
+        </ul>
+    </nav>
+    <div id="cart-icon">
+        <i class="fas fa-shopping-cart"></i>
+        <div id="cart-count">0</div>
+    </div>
+</header>
+
+<div id="cart-modal">
+    <h3>Carrinho</h3>
+    <div id="cart-items"></div>
+    <p>Total: R$ <span id="cart-total">0</span></p>
+    <button class="btn" onclick="clearCart()" style="background:red;margin-bottom:10px;">Esvaziar Carrinho</button>
+    <div class="payment-options">
+        <button class="btn" onclick="showPayment('pix')">PIX</button>
+        <button class="btn" onclick="showPayment('cartao')">Cartão</button>
+        <button class="btn" onclick="showPayment('boleto')">Boleto</button>
+    </div>
+    <div id="pix" class="payment-section">
+        <p>Escaneie o QR Code:</p>
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=PagamentoPIX" alt="QR Code PIX">
+    </div>
+    <div id="cartao" class="payment-section">
+        <p>Digite os dados do cartão:</p>
+        <input type="text" placeholder="Número do cartão"><br><br>
+        <input type="text" placeholder="Nome"><br><br>
+        <input type="text" placeholder="Validade MM/AA"><br><br>
+        <input type="text" placeholder="CVV"><br><br>
+        <button class="btn">Pagar</button>
+    </div>
+    <div id="boleto" class="payment-section">
+        <p>Boleto gerado:</p>
+        <img src="https://via.placeholder.com/250x100?text=Boleto" alt="Boleto">
+    </div>
+</div>
+
+<section class="hero">
+    <h1>Juvenart - Festival de Danças Gaúchas</h1>
+    <p>Celebrando a tradição e cultura do Rio Grande do Sul</p>
+    <a href="#tickets" class="btn">Comprar Ingresso</a>
+</section>
+
+<!-- Grupos -->
+<section id="grupos">
+    <div class="section-title"><h2>Grupos Participantes</h2></div>
+    <div class="group-grid">
+        <div class="group-card"><img src="https://ctgtiarayu.com.br/wp-content/uploads/2025/03/WhatsApp-Image-2025-02-12-at-15.06.02.jpeg" alt="Tiarayú"><div class="overlay">Tiarayú</div></div>
+        <div class="group-card"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQmmztprbcEwMN_opzV9l98Qigut3vhpziyqQ&s" alt="Aldeia dos Anjos"><div class="overlay">Aldeia dos Anjos</div></div>
+        <div class="group-card"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS_CWz9VE3wYL86s0bk5uJGe-mZkAjGs7rEwQ&s" alt="35 CTG"><div class="overlay">35 CTG</div></div>
+        <div class="group-card"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRP3DhOdjJEhM_UuOQovJmVDpltMt6EVcI_6A&s" alt="Roda de Carreta"><div class="overlay">Roda de Carreta</div></div>
+        <div class="group-card"><img src="https://i1.sndcdn.com/artworks-000016477457-xczzdz-t500x500.jpg" alt="Gildo de Freitas"><div class="overlay">Gildo de Freitas</div></div>
+        <div class="group-card"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTxpWyfV1sUaBzbHCe9od7igVU6oRfaL33gPQ&s" alt="Estancia da Azenha"><div class="overlay">Estancia da Azenha</div></div>
+        <div class="group-card"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSN5o6ilLU5T7hqI0ENnFM5YMNIA3Xde6dIgA&s" alt="Porteira da Tradição"><div class="overlay">Porteira da Tradição</div></div>
+    </div>
+</section>
+
+<!-- Invernadas -->
+<section id="invernadas">
+    <div class="section-title"><h2>Invernadas Dançando</h2></div>
+    <div class="invernadas">
+        <div class="invernada-card"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTERGN66sEEghbvJSXeLZPgCpOr_t6L_Dacqw&s" alt="Dança Tradicional"></div>
+        <div class="invernada-card"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRytvIFZ0INQWxBJevxMxrkd85PdXDLzju9tg&s" alt="Dança Tradicional"></div>
+        <div class="invernada-card"><img src="https://www.gaz.com.br/uploads/2019/11/Chula-2.jpeg" alt="Dança Tradicional"></div>
+        <div class="invernada-card"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR9VQAeUyNRGzksJrdxEcoHMf-z0e_yqa-qAg&s" alt="Dança Tradicional"></div>
+    </div>
+</section>
+
+<!-- Localização -->
+<section id="location">
+    <div class="section-title"><h2>Localização</h2></div>
+    <div style="text-align:center; color:white; font-size:1.2rem;">
+        <p>CTG Estância da Tradição</p>
+        <p>Rua das Flores, 123 - Porto Alegre, RS</p>
+        <p>Data: 25 de Outubro de 2025</p>
+        <p>Horário: 19h00 às 23h00</p>
+    </div>
+</section>
+
+<!-- Tickets -->
+<section id="tickets">
+    <div class="section-title"><h2>Ingressos</h2></div>
+    <div style="display:flex;gap:20px;flex-wrap:wrap;justify-content:center;">
+        <div class="ticket-card"><h3>Inteira</h3><p>R$ 50,00</p><button class="btn" onclick="addToCart('Inteira',50)">Adicionar ao Carrinho</button></div>
+        <div class="ticket-card"><h3>Meia</h3><p>R$ 25,00</p><button class="btn" onclick="addToCart('Meia',25)">Adicionar ao Carrinho</button></div>
+    </div>
+</section>
+
+<!-- Sobre -->
+<section id="sobre">
+    <div class="section-title"><h2>Sobre o Festival</h2></div>
+    <p style="text-align:center; max-width:800px; margin:auto; font-size:1.1rem;">
+        O Juvenart é um festival que celebra a tradição gaúcha através da dança, música e cultura. Reunindo grupos e invernadas de diversas regiões, o evento promove a valorização da cultura local e momentos de confraternização.
+    </p>
+</section>
+
+<!-- Galeria -->
+<section id="galeria">
+    <div class="section-title"><h2>Galeria</h2></div>
+    <div class="gallery">
+        <img src="https://www.rbsdirect.com.br/filestore/1/6/6/3/9/7/4_474385ead7dbc78/4793661_8389ad6a71c9639.jpg?w=700" alt="Galeria 1">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQjK08M--ljDTqlerd662Qx1_33SudO2X50rw&s" alt="Galeria 2">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQyCKkEmXb01GJ0F9V5SLvCMpVFfZtX1SlTeQ&s" alt="Galeria 3">
+    </div>
+</section>
+
+<!-- Depoimentos -->
+<section id="depoimentos">
+    <div class="section-title"><h2>Depoimentos</h2></div>
+    <div class="depoimentos" style="max-width:800px;margin:auto;">
+        <p>"Evento incrível! A energia das invernadas é contagiante." - Maria S.</p>
+        <p>"Recomendo para quem ama a cultura gaúcha. Experiência única!" - João P.</p>
+        <p>"Ótima organização e performances de alto nível!" - Ana L.</p>
+    </div>
+</section>
+
+<footer>
+    <p>© 2025 Juvenart. Todos os direitos reservados.</p>
+</footer>
+
+<script>
+let cart = [];
+const cartIcon = document.getElementById('cart-icon');
+const cartModal = document.getElementById('cart-modal');
+const cartItems = document.getElementById('cart-items');
+const cartCount = document.getElementById('cart-count');
+const cartTotal = document.getElementById('cart-total');
+
+cartIcon.addEventListener('click', ()=>{
+    cartModal.style.display = cartModal.style.display === 'block' ? 'none' : 'block';
+});
+
+function addToCart(name, price){
+    cart.push({name, price});
+    updateCart();
+}
+
+function updateCart(){
+    cartItems.innerHTML = '';
+    let total = 0;
+    cart.forEach(item=>{
+        total += item.price;
+        cartItems.innerHTML += `<div class="cart-item"><span>${item.name}</span><span>R$ ${item.price}</span></div>`;
+    });
+    cartCount.innerText = cart.length;
+    cartTotal.innerText = total;
+}
+
+function clearCart(){
+    cart = [];
+    updateCart();
+}
+
+function showPayment(type){
+    document.getElementById('pix').style.display='none';
+    document.getElementById('cartao').style.display='none';
+    document.getElementById('boleto').style.display='none';
+    document.getElementById(type).style.display='block';
+}
+</script>
+
+</body>
+</html>
